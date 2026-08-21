@@ -1,0 +1,55 @@
+<div class="container mt-4">
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h2>{{ esEdicion() ? 'Editar Empleado' : 'Registro de Empleados' }}</h2>
+      <a [routerLink]="['/empleados']" class="btn btn-outline-secondary btn-sm">Volver</a>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="empleadoFormulario" (ngSubmit)="guardar()">
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            formControlName="nombre"/>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Apellido</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            formControlName="apellido"/>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Profesión</label>
+          <input 
+            type="text" 
+            class="form-control" 
+            formControlName="profesion"/>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Salario</label>
+          <input 
+            type="number" 
+            class="form-control" 
+            formControlName="salario"/>
+        </div>
+
+        <div class="d-flex gap-2">
+          <button 
+            type="submit" 
+            [class]="esEdicion() ? 'btn btn-warning text-white' : 'btn btn-primary'">
+            {{ esEdicion() ? 'Actualizar' : 'Guardar' }}
+          </button>
+          
+          <a [routerLink]="['/empleados']" class="btn btn-secondary">
+            Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
